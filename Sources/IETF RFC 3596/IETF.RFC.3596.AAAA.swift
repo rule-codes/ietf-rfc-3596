@@ -20,11 +20,11 @@ extension IETF.RFC.`3596` {
     /// ```swift
     /// // Create from IPv6 address
     /// let address = RFC_4291.IPv6.Address(0x2001, 0xdb8, 0, 0, 0, 0, 0, 1)
-    /// let record = RFC_3596.AAAA(address: address)
+    /// let record = IETF_RFC_3596.AAAA(address: address)
     ///
     /// // Serialize to bytes
     /// var buffer: [Byte] = []
-    /// RFC_3596.AAAA.serialize(record, into: &buffer)
+    /// IETF_RFC_3596.AAAA.serialize(record, into: &buffer)
     /// // buffer = [0x20, 0x01, 0x0d, 0xb8, 0x00, 0x00, 0x00, 0x00,
     /// //           0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01]
     /// ```

@@ -18,11 +18,11 @@ public import IETF_RFC
 /// ```swift
 /// // Create an AAAA record
 /// let address = RFC_4291.IPv6.Address(0x2001, 0xdb8, 0, 0, 0, 0, 0, 1)
-/// let record = RFC_3596.AAAA(address: address)
+/// let record = IETF_RFC_3596.AAAA(address: address)
 ///
 /// // Serialize to wire format
 /// var buffer: [UInt8] = []
-/// RFC_3596.AAAA.serialize(record, into: &buffer)
+/// IETF_RFC_3596.AAAA.serialize(record, into: &buffer)
 /// // buffer contains 16 bytes of the IPv6 address
 /// ```
 ///

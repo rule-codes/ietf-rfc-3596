@@ -1,6 +1,6 @@
 import Byte
 import Testing
-@testable import RFC_3596
+@testable import IETF_RFC_3596
 
 enum `IETF.RFC.3596 Tests` {}
 
