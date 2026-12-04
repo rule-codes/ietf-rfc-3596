@@ -2,19 +2,22 @@ import RFC_1035
 public import RFC_4291
 
 extension IETF.RFC.`3596` {
-    /// IP6.ARPA domain namespace
+    /// The IP6.ARPA domain
     ///
     /// Per RFC 3596 Section 2.5, the IP6.ARPA domain is used for
     /// reverse DNS lookups of IPv6 addresses.
     ///
     /// The format uses nibbles (4-bit values) in reverse order, separated
     /// by dots, followed by "ip6.arpa".
-    public enum IP6 {
-        public enum ARPA {}
-    }
+    public enum IP6 {}
 }
 
-extension IETF.RFC.`3596`.IP6.ARPA {
+extension IETF.RFC.`3596`.IP6 {
+    @available(*, deprecated, message: "IP6.ARPA is IP6: delete .ARPA")
+    public typealias ARPA = IETF.RFC.`3596`.IP6
+}
+
+extension IETF.RFC.`3596`.IP6 {
     /// The suffix for IPv6 reverse DNS names
     public static let suffix = "ip6.arpa"
 
