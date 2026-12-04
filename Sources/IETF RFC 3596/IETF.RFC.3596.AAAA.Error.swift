@@ -16,6 +16,7 @@ extension IETF.RFC.`3596`.AAAA.Error: CustomStringConvertible {
         switch self {
         case .invalidLength(let length):
             return "AAAA record requires exactly 16 bytes, got \(length)"
+
         case .invalidAddress(let error):
             return "Invalid IPv6 address: \(error)"
         }
