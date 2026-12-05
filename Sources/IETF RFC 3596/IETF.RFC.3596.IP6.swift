@@ -1,5 +1,5 @@
-import RFC_1035
-public import RFC_4291
+import IETF_RFC_1035
+public import IETF_RFC_4291
 
 extension IETF.RFC.`3596` {
     /// The IP6.ARPA domain

@@ -29,9 +29,9 @@ let package = Package(
             name: "IETF RFC 3596",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
-                .product(name: "RFC 1035", package: "ietf-rfc-1035"),
-                .product(name: "RFC 4291", package: "ietf-rfc-4291"),
-                .product(name: "RFC 5952", package: "ietf-rfc-5952"),
+                .product(name: "IETF RFC 1035", package: "ietf-rfc-1035"),
+                .product(name: "IETF RFC 4291", package: "ietf-rfc-4291"),
+                .product(name: "IETF RFC 5952", package: "ietf-rfc-5952"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Binary", package: "binary"),
                 .product(name: "Byte", package: "byte"),

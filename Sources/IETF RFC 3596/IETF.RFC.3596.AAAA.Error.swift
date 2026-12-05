@@ -1,4 +1,4 @@
-public import RFC_4291
+public import IETF_RFC_4291
 
 extension IETF.RFC.`3596`.AAAA {
     /// Errors that can occur when parsing AAAA records

@@ -1,8 +1,8 @@
 import ASCII
 public import Binary
 public import Byte
-public import RFC_4291
-import RFC_5952
+public import IETF_RFC_4291
+import IETF_RFC_5952
 
 extension IETF.RFC.`3596` {
     /// AAAA Resource Record for IPv6 addresses
