@@ -1,6 +1,6 @@
 # ietf-rfc-3596
 
-Use this package when you encode or decode the RDATA of a DNS AAAA record, or need the ip6.arpa name for a reverse lookup of an IPv6 address. Start from `IETF.RFC.`3596`.AAAA` for records and `IETF.RFC.`3596`.IP6` for reverse names. To resolve names rather than handle record bytes, use swift-domain-name-system. For the address type itself, use swift-rfc-4291.
+Use this package when you encode or decode the RDATA of a DNS AAAA record, or need the ip6.arpa name for a reverse lookup of an IPv6 address. Start from `IETF.RFC.`3596`.AAAA` for records and `IETF.RFC.`3596`.IP6` for reverse names. To resolve names rather than handle record bytes, use domain-name-system. For the address type itself, use ietf-rfc-4291.
 
 ## Laws
 
