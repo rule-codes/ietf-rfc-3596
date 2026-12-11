@@ -2,13 +2,6 @@ import IETF_RFC_1035
 public import IETF_RFC_4291
 
 extension IETF.RFC.`3596` {
-    /// The IP6.ARPA domain
-    ///
-    /// Per RFC 3596 Section 2.5, the IP6.ARPA domain is used for
-    /// reverse DNS lookups of IPv6 addresses.
-    ///
-    /// The format uses nibbles (4-bit values) in reverse order, separated
-    /// by dots, followed by "ip6.arpa".
     public enum IP6 {}
 }
 
@@ -18,27 +11,8 @@ extension IETF.RFC.`3596`.IP6 {
 }
 
 extension IETF.RFC.`3596`.IP6 {
-    /// The suffix for IPv6 reverse DNS names
     public static let suffix = "ip6.arpa"
 
-    /// Generates the reverse DNS domain name for an IPv6 address
-    ///
-    /// Per RFC 3596 Section 2.5, the reverse lookup domain is formed by
-    /// reversing the nibbles of the address and appending "ip6.arpa".
-    ///
-    /// Note: Returns a String rather than RFC_1035.Domain because ip6.arpa
-    /// labels are hex nibbles which don't conform to RFC 1035 label syntax
-    /// (which requires labels to start with a letter).
-    ///
-    /// ## Example
-    ///
-    /// For address `2001:db8::1`:
-    /// ```
-    /// 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa
-    /// ```
-    ///
-    /// - Parameter address: The IPv6 address
-    /// - Returns: The reverse DNS domain name as a String
     public static func domain(for address: IETF.RFC.`4291`.IPv6.Address) -> String {
         let segments = [
             address.segments.0, address.segments.1,

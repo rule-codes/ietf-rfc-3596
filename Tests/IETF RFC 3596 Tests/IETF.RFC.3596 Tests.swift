@@ -43,13 +43,10 @@ extension `IETF.RFC.3596 Tests`.`RFC 3596 DNS AAAA Record Tests` {
             IETF.RFC.`3596`.AAAA.serialize(record, into: &buffer)
 
             #expect(buffer.count == 16)
-            // First segment: 0x2001
             #expect(buffer[0] == Byte(0x20))
             #expect(buffer[1] == Byte(0x01))
-            // Second segment: 0x0db8
             #expect(buffer[2] == Byte(0x0d))
             #expect(buffer[3] == Byte(0xb8))
-            // Last byte: 0x01
             #expect(buffer[15] == Byte(0x01))
         }
 
@@ -106,11 +103,9 @@ extension IETF.RFC.`3596`.IP6 {
     struct Test {
         @Test
         func `Generate reverse DNS domain`() {
-            // 2001:db8::1
             let address = IETF.RFC.`4291`.IPv6.Address(0x2001, 0x0db8, 0, 0, 0, 0, 0, 1)
             let domain = IETF.RFC.`3596`.IP6.domain(for: address)
 
-            // Expected: 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa
             let expected = "1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa"
             #expect(domain == expected)
         }
@@ -119,7 +114,6 @@ extension IETF.RFC.`3596`.IP6 {
         func `Loopback reverse DNS`() {
             let domain = IETF.RFC.`3596`.IP6.domain(for: .loopback)
 
-            // ::1 = all zeros except last nibble is 1
             let expected = "1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa"
             #expect(domain == expected)
         }
