@@ -39,7 +39,7 @@ extension IETF.RFC.`3596`.AAAA: Binary.Serializable {
 extension IETF.RFC.`3596`.AAAA: CustomStringConvertible {
     public var description: String {
         var codes: [ASCII.Code] = []
-        IETF.RFC.`4291`.IPv6.Address.Text.Canonical().serialize(address, into: &codes)
+        IETF.RFC.`5952`.Canonical().serialize(address, into: &codes)
         return String(decoding: codes.lazy.map(\.underlying), as: UTF8.self)
     }
 }
