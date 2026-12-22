@@ -119,6 +119,16 @@ extension IETF.RFC.`3596`.IP6 {
         }
 
         @Test
+        func `Every hexadecimal digit in reverse order`() {
+            let address = IETF.RFC.`4291`.IPv6.Address(0x0123, 0x4567, 0x89ab, 0xcdef, 0, 0, 0, 0xfe09)
+
+            #expect(
+                IETF.RFC.`3596`.IP6.domain(for: address)
+                    == "9.0.e.f.0.0.0.0.0.0.0.0.0.0.0.0.f.e.d.c.b.a.9.8.7.6.5.4.3.2.1.0.ip6.arpa"
+            )
+        }
+
+        @Test
         func `Suffix is ip6.arpa`() {
             #expect(IETF.RFC.`3596`.IP6.suffix == "ip6.arpa")
         }

@@ -14,24 +14,30 @@ extension IETF.RFC.`3596`.IP6 {
     public static let suffix = "ip6.arpa"
 
     public static func domain(for address: IETF.RFC.`4291`.IPv6.Address) -> String {
-        let segments = [
-            address.segments.0, address.segments.1,
-            address.segments.2, address.segments.3,
-            address.segments.4, address.segments.5,
-            address.segments.6, address.segments.7,
-        ]
+        let s = address.segments
+        var name = ""
+        name.reserveCapacity(64 + suffix.utf8.count)
 
-        var nibbles: [Character] = []
-        nibbles.reserveCapacity(32)
-
-        for segment in segments.reversed() {
-            for shift in [0, 4, 8, 12] {
-                let nibble = (segment >> shift) & 0xF
-                let char = Character(String(nibble, radix: 16, uppercase: false))
-                nibbles.append(char)
+        func append(_ segment: UInt16) {
+            var rest = segment
+            for _ in 0..<4 {
+                let nibble = UInt8(truncatingIfNeeded: rest & 0xF)
+                let digit = nibble < 10 ? 0x30 + nibble : 0x57 + nibble
+                name.unicodeScalars.append(Unicode.Scalar(digit))
+                name.unicodeScalars.append(".")
+                rest >>= 4
             }
         }
 
-        return nibbles.map(String.init).joined(separator: ".") + "." + suffix
+        append(s.7)
+        append(s.6)
+        append(s.5)
+        append(s.4)
+        append(s.3)
+        append(s.2)
+        append(s.1)
+        append(s.0)
+        name.append(suffix)
+        return name
     }
 }
