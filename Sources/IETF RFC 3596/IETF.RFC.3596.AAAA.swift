@@ -5,7 +5,7 @@ public import IETF_RFC_4291
 import IETF_RFC_5952
 
 extension IETF.RFC.`3596` {
-    public struct AAAA: Sendable, Hashable {
+    public struct AAAA: Hashable {
         public let address: IETF.RFC.`4291`.IPv6.Address
 
         public init(address: IETF.RFC.`4291`.IPv6.Address) {
