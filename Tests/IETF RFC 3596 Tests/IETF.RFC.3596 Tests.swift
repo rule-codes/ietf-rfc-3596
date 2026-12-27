@@ -66,10 +66,10 @@ extension `IETF.RFC.3596 Tests`.`RFC 3596 DNS AAAA Record Tests` {
 
         @Test
         func `Reject invalid length`() {
-            let shortBytes: [Byte] = [Byte(0x20), Byte(0x01), Byte(0x0d), Byte(0xb8)]
-
-            #expect(throws: IETF.RFC.`3596`.AAAA.Error.self) {
-                try IETF.RFC.`3596`.AAAA(binary: shortBytes)
+            for count in [0, 4, 15, 17] {
+                #expect(throws: IETF.RFC.`3596`.AAAA.Error.invalidLength(count)) {
+                    try IETF.RFC.`3596`.AAAA(binary: [Byte](repeating: Byte(0x20), count: count))
+                }
             }
         }
 

@@ -21,7 +21,7 @@ extension IETF.RFC.`3596`.IP6 {
         func append(_ segment: UInt16) {
             var rest = segment
             for _ in 0..<4 {
-                let nibble = UInt8(truncatingIfNeeded: rest & 0xF)
+                let nibble = UInt8(truncatingIfNeeded: rest) & 0xF
                 let digit = nibble < 10 ? 0x30 + nibble : 0x57 + nibble
                 name.unicodeScalars.append(Unicode.Scalar(digit))
                 name.unicodeScalars.append(".")

@@ -24,15 +24,12 @@ extension IETF.RFC.`3596`.AAAA: Binary.Serializable {
 
     public init<Bytes: Swift::Collection>(binary bytes: Bytes) throws(Error)
     where Bytes.Element == Byte {
-        guard bytes.count == 16 else {
-            throw Error.invalidLength(bytes.count)
-        }
-        do throws(IETF.RFC.`4291`.IPv6.Address.Error) {
-            let address = try IETF.RFC.`4291`.IPv6.Address(binary: bytes)
-            self.init(address: address)
-        } catch {
-            throw Error.invalidAddress(error)
-        }
+        guard bytes.count == 16,
+            case .success(let address) = Result(catching: { () throws(IETF.RFC.`4291`.IPv6.Address.Error) in
+                try IETF.RFC.`4291`.IPv6.Address(binary: bytes)
+            })
+        else { throw .invalidLength(bytes.count) }
+        self.init(address: address)
     }
 }
 
